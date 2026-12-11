@@ -177,11 +177,11 @@ box is left to the harness default rather than receiving a broken path.
 
 `models.json` declares custom providers/models that Pi's built-in catalogs don't
 carry — currently **Venice** (key from `$VENICE_API_KEY`) and **abliteration.ai**
-(`$ABLITERATION_AI_API_KEY`). Their preferred models are listed in
-`pi_settings.json`'s `enabledModels`; the previous abliteration.ai large model is
-available in the full `/model` catalog but intentionally outside that preferred
-scope. The abliteration.ai provider enables Pi's per-session affinity headers so
-the service can route a conversation for prompt-cache reuse. This file is the
+(`$ABLITERATION_AI_API_KEY`). All three current abliteration.ai models are listed
+in `pi_settings.json`'s preferred `enabledModels` scope; the deprecated
+`abliterated-model-large` remains available only in the full `/model` catalog.
+The abliteration.ai provider enables Pi's per-session affinity headers so the
+service can route a conversation for prompt-cache reuse. This file is the
 supported escape hatch (pi's `docs/models.md`) for anything Pi's catalogs lack:
 Pi's OpenRouter catalog is a curated list served from pi.dev, not OpenRouter's
 live model list. Unlike `settings.json` it is **symlinked**, not merged, to

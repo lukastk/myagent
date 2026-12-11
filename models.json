@@ -89,15 +89,15 @@
       "models": [
         {
           "id": "abliterated-model-large-v2",
-          "name": "Abliterated Model Large V2",
+          "name": "Abliterated Large v2",
           "reasoning": true,
           "thinkingLevelMap": {
             "off": null,
-            "minimal": null,
+            "minimal": "low",
             "low": "low",
-            "medium": null,
+            "medium": "high",
             "high": "high",
-            "xhigh": null,
+            "xhigh": "max",
             "max": "max"
           },
           "input": [
@@ -110,6 +110,32 @@
             "output": 5,
             "cacheRead": 0.3,
             "cacheWrite": 3
+          }
+        },
+        {
+          "id": "abliterated-model-large-flash",
+          "name": "Abliterated Large Flash",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": "none",
+            "minimal": "low",
+            "low": "low",
+            "medium": "high",
+            "high": "high",
+            "xhigh": "high",
+            "max": "max"
+          },
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1048576,
+          "maxTokens": 262144,
+          "cost": {
+            "input": 1,
+            "output": 2,
+            "cacheRead": 0.1,
+            "cacheWrite": 1
           }
         },
         {
@@ -140,15 +166,15 @@
         },
         {
           "id": "abliterated-model-large",
-          "name": "Abliterated Model Large",
+          "name": "Abliterated Large",
           "reasoning": true,
           "thinkingLevelMap": {
             "off": "none",
-            "minimal": null,
-            "low": null,
-            "medium": null,
+            "minimal": "high",
+            "low": "high",
+            "medium": "high",
             "high": "high",
-            "xhigh": null,
+            "xhigh": "max",
             "max": "max"
           },
           "input": [

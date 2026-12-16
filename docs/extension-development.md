@@ -12,10 +12,11 @@ The extensions that ship in this repo (each under `extensions/<name>/`; see the 
 
 - **agents-local** — appends a project's `AGENTS.local.md` (personal, uncommitted notes) to the system prompt when one is found alongside `AGENTS.md`.
 - **compact-tools** — compact tool-call rendering plus a keyboard-driven split-pane tool-output viewer (`README.md`).
+- **darkweb** — defensive, read-only dark-web research tools (onion search and lookup, SecureDrop directory, ransomware claim feeds, Tor fetch, breach search). Opt-in: all its tools start every session inactive, and only the user can turn them on with `/darkweb` (`README.md`).
 - **hooks** — Claude Code / Codex–style lifecycle hooks: shell commands run on Pi events (from `hooks.json`), able to block or modify the event (`README.md`).
 - **message-barrel** — save draft messages into a barrel and paste them back into the input editor later (`README.md`).
 - **pi-hashline-edit** — replaces the built-in `read`/`edit` tools with a hash-anchored line-editing workflow that rejects stale edits (`README.md`).
-- **privatemode** — registers PrivateMode AI (E2E-encrypted confidential computing) as an OpenAI-compatible provider, auto-starting its local podman proxy on demand.
+- **privatemode** — registers PrivateMode AI (E2E-encrypted confidential computing) as an OpenAI-compatible provider, auto-starting its local podman proxy on demand. A machine-local sliding-window rate limiter, shared by every Pi/mypi process on the machine, queues requests against PrivateMode's prompt-token limits, and compaction summarizes the session in chunks that fit those limits. `/privatemode status|logs|restart|update` inspects or manages the proxy (`index.ts` header).
 - **sesh-agent-state** — ⚠️ **not authored here**: a symlink to
   `../../sesh/integrations/pi/sesh-agent-state`. The extension lives in the **sesh** repo
   (edit it there); myagent only registers it so `install-pi.sh` symlinks it into

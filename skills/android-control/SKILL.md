@@ -1,6 +1,6 @@
 ---
 name: android-control
-description: Control Lukas's Android phone (Pixel 9, Tailscale host `android-main`) remotely from a machine with adb, over Tailscale — no USB. Use to launch/force-stop apps, take screenshots, send input, and especially to test Obsidian mobile (cold-start timing, JS-eval inside the Obsidian WebView via CDP). Use when Lukas asks to test something on his phone, screenshot the phone, drive the Android Obsidian app, or measure mobile startup. Also covers first-time wireless-debugging pairing.
+description: Control Lukas's Android phone (Pixel 9, Tailscale host `pixel9`; also the Pixel 11 Pro Fold, `pixel11`) remotely from a machine with adb, over Tailscale — no USB. Use to launch/force-stop apps, take screenshots, send input, and especially to test Obsidian mobile (cold-start timing, JS-eval inside the Obsidian WebView via CDP). Use when Lukas asks to test something on his phone, screenshot the phone, drive the Android Obsidian app, or measure mobile startup. Also covers first-time wireless-debugging pairing.
 ---
 
 # android-control
@@ -9,7 +9,8 @@ Drive Lukas's Android phone from a remote machine (e.g. `mymain`) over **Tailsca
 
 ## Device facts
 
-- Phone: **Pixel 9**, Android 16, Tailscale host **`android-main`**, Tailscale IP **`100.67.70.114`**.
+- Phone: **Pixel 9**, Android 16, Tailscale host **`pixel9`**, Tailscale IP **`100.67.70.114`**.
+- Second phone: **Pixel 11 Pro Fold**, Tailscale host **`pixel11`** (`100.118.221.54`). Pair and connect it the same way, substituting its IP. It has two displays (inner and cover), so screenshots need a display id: list ids with `adb shell dumpsys SurfaceFlinger --display-id`, then `adb exec-out screencap -d <id> -p > /tmp/phone.png`. With both phones connected, pick one with `adb -s <IP:port> ...`.
 - Obsidian package: **`md.obsidian`**.
 - Controlling machine needs `adb` (`sudo apt-get install -y adb`). `scrcpy` optional for screen mirroring.
 

@@ -41,7 +41,7 @@ adb connect 100.67.70.114:<connectport> && adb devices
 ```
 
 If it says `offline` or `connection refused`:
-- Ask Lukas for the **current** "IP address & Port" from the Wireless-debugging screen (the connect port likely changed).
+- The connect port likely changed. Ask Lukas for the **current** "IP address & Port" from the Wireless-debugging screen, or find it yourself: it is the one open TCP port on the phone between 30000 and 49999 (scan that range on the phone's Tailscale IP with short connect timeouts, then `adb connect` to the port found).
 - Have him enable **Developer options → "Stay awake"** and keep the phone **on the charger** so it doesn't doze mid-session — otherwise the connection drops repeatedly.
 - Re-`adb connect` with the fresh port. Pairing does **not** need to be redone.
 
@@ -93,6 +93,8 @@ mysystem's cache-snapshot work has cold-start timing instrumentation. To measure
 4. Repeat ~5× and take the median (mobile variance is high). The snapshot file lives at `<vault>/.obsidian/plugins/mysystem-obsidian/cache-snapshot.json.gz`.
 
 To deploy a new plugin build to the phone: it propagates via Obsidian Sync if community-plugin sync is on; otherwise the build must reach the phone's vault by whatever sync Lukas uses (the Android app sandbox makes direct `adb push` into the app's data dir infeasible without root).
+
+For repeatable measurements (per-save main-thread cost, cold starts, memory) use the kit in `~/mysetup/mysystem/_dev/experiments/15_android_baseline/` (`phone-run.zsh`; its header documents what it does to the phone). It refuses to run while the phone is in use: it needs about a minute without touches first and about twenty minutes untouched, so ask Lukas to leave the phone alone, ideally on the charger.
 
 ## 6. scrcpy (optional, for live viewing/control)
 
